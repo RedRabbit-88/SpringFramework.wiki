@@ -123,7 +123,7 @@ public class UserServiceTx implements UserService {
     * `@Autowired UserService userService` -> id가 userService인 빈이 주입됨.
   * 목 오브젝트를 이용해 수동 DI를 적용하는 테스트라면 어떤 클래스의 오브젝트인지 분명히 해야 함.
     * `@Autowired UserServiceImpl userServiceImpl`의 방식으로 적용해야 함.
-  * `upgradeLevels()' 테스트 메서드 수정
+  * `upgradeLevels()` 테스트 메서드 수정
     * MailSender의 목 오브젝트 설정이 UserSerivce 인터페이스를 통해서는 불가
     * UserServiceImpl을 통해 설정하도록 변경 필요
   * `upgradeAllOrNothing()` 테스트 메서드 수정
