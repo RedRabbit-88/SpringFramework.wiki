@@ -43,7 +43,7 @@ public void upgradeLevelsInternal() {
 
 * DI의 기본 아이디어는 실제 사용할 오브젝트의 클래스 정체는 감춘 채 인터페이스를 통해 간접으로 접근하는 것.
 
-* Client(UserServiceTest) -> UserService(Interface) <- UserServiceImpl / UserServiceTx
+* UserServiceTest(Client) -> UserService(Interface) <- UserServiceImpl / UserServiceTx
   * UserService를 인터페이스로 만들고 이걸 구현한 UserServiceImpl/UserServiceTx를 사용
   * 트랜잭션 기능은 UserServiceTx으로 분리시키고 클라이언트에서는 UserServiceTx를 호출
   * UserServiceTx에서 UserServiceImpl의 비즈니스 로직 코드를 호출
