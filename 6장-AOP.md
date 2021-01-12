@@ -476,7 +476,7 @@ public class UppercaseHandler implements InvocationHandler {
 	public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
 		Object ret = method.invoke(target, args);
 		if (ret instanceof String) { // 호출된 메서드의 리턴타입이 String일 경우에만 부가기능 제공
-			return ((String)ret).toUppserCase();
+			return ((String)ret).toUpperCase();
 		} else {
 			return ret;
 		}
