@@ -416,7 +416,7 @@ public void mockUpgradeLevels() throws Exception {
   * 자바의 모든 클래스는 그 클래스 자체의 구성정보를 담은 Class 타입의 오브젝트를 갖고 있음.
   * `클래스이름.class`라고 하거나 오브젝트의 `getClass()` 메서드를 호출하면
   <br>클래스 정보를 담은 Class 타입의 오브젝트를 가져올 수 있음.
-  <br>`Method lengthMethod = String.class.getMethod("length"); // String의 length() 메서드
+  <br>`Method lengthMethod = String.class.getMethod("length"); // String의 length() 메서드`
   * `invoke()` 메서드
   <br>메서드를 실행시킬 대상 오브젝트와 파라미터 목록을 받아서 메서드를 호출한 뒤에
   <br>그 결과를 Object 타입으로 리턴
