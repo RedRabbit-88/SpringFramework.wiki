@@ -834,8 +834,6 @@ public class UserServiceTest {
 
 ```java
 // 리스트 6-41 스프링 ProxyFactoryBean을 이용한 다이내믹 프록시 테스트
-
-```
 public class DynamicProxyTest {
 	@Test
 	public void simpleProxy() {
@@ -881,6 +879,7 @@ public class DynamicProxyTest {
 		public String sayThankYou(String name) { return "Thank You " + name; }
 	}
 }
+```
 
 * **어드바이스**: 타깃이 필요 없는 순수한 부가기능
   * **타깃 오브젝트에 종속되지 않으며 타깃 오브젝트에 적용하는 부가기능을 담은 오브젝트**
