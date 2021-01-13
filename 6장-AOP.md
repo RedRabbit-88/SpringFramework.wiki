@@ -617,7 +617,7 @@ public class MessageFactoryBean implements FactoryBean<Message> {
 	// getObject() 메서드가 돌려주는 오브젝트가 싱글톤인지를 알려줌.
 	// 이 팩토리 빈은 매번 요청할 때마다 새로운 오브젝트를 만드므로 false로 설정
 	public boolean isSingleton() {
-		return true;
+		return false;
 	}
 }
 ```
