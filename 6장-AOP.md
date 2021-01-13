@@ -886,7 +886,7 @@ public class DynamicProxyTest {
   * InvocationHandler를 구현했을 때와 달리 MethodInterceptor를 구현할 때는 타깃 오브젝트가 등장하지 않음.
   <br>-> MethodInterceptor는 메서드 정보와 타깃 오브젝트가 담긴 MethodInvocation 오브젝트가 전달됨.
   * `MethodInvocation`
-    * 일조의 콜백 오브젝트로, `proceed()` 메서드를 실행하면 타깃 오브젝트의 메서드를 내부적으로 실행
+    * 일종의 콜백 오브젝트로, `proceed()` 메서드를 실행하면 타깃 오브젝트의 메서드를 내부적으로 실행
     * MethodInvocation 구현 클래스는 일종의 공유 가능한 템플릿처럼 동작!
     <br>-> JDK 다이내믹 프록시 코드와의 가장 큰 차이점이자 ProxyFactoryBean의 장점
   * ProxyFactoryBean은 작은 단위의 템플릿/콜백 구조를 이용해서 적용함.
@@ -1125,7 +1125,7 @@ private void checkAdviced(Object target, Pointcut pointcut, boolean adviced) {
 ```
 
 
-### 6.5.2 DefaulAdvisorAutoProxyCreator의 적용
+### 6.5.2 DefaultAdvisorAutoProxyCreator의 적용
 
 ```java
 // 리스트 6-51 클래스 필터가 포함된 포인트컷
@@ -1152,9 +1152,10 @@ public class NameMatchClassMethodPointcut extends NameMatchMethodPointcut {
 
 * DefaultAdvisorAutoProxyCreator는 등록된 빈 중에서 Advisor 인터페이스를 구현한 것을 모두 찾음.
 <br>그리고 생성되는 모든 빈에 대해 어드바이저의 포인트컷을 적용해보면서 프록시 적용 대상을 선정
-  * `<bean class="org.springframework.aop.framwork.autoproxy.DefaultAdvisorAutoProxyCreator" />
+  * `<bean class="org.springframework.aop.framwork.autoproxy.DefaultAdvisorAutoProxyCreator" />`
+    * DefaultAdvisorAutoProxyCreator 등록은 위 한 줄이면 충분
     * id가 없이 클래스만 적용
-    * 다른 빈에서 참조되거나 코드에서 빈 이름으로 조회될 필요가 없는 빈이면 id가 없어도 무방
+    <br>-> 다른 빈에서 참조되거나 코드에서 빈 이름으로 조회될 필요가 없는 빈이면 id가 없어도 무방
 
 ```java
 <bean id="transactionAdvice" class="springbook.user.service.TransactionAdvice">
@@ -1209,7 +1210,7 @@ public class UserServiceTest {
   * 스태틱 멤버 클래스를 지정할 때 사용
   * 특정 테스트 클래스에서만 사용되는 클래스는 스태틱 멤버 클래스로 정의하는 것이 편리
 
-* parent 애프리뷰트
+* parent 애트리뷰트
   * 다른 빈 설정의 내용을 상속 받을 수 있음.
   * 클래스는 물론, 프로퍼티 설정도 모두 상속받음
 
