@@ -884,7 +884,7 @@ public class DynamicProxyTest {
 * **어드바이스**: 타깃이 필요 없는 순수한 부가기능
   * **타깃 오브젝트에 종속되지 않으며 타깃 오브젝트에 적용하는 부가기능을 담은 오브젝트**
   * InvocationHandler를 구현했을 때와 달리 MethodInterceptor를 구현할 때는 타깃 오브젝트가 등장하지 않음.
-  <br>-> MethodInterceptor는 메서드 정보와 타깃 오브젝트가 담긴 MethodInvocatino 오브젝트가 전달됨.
+  <br>-> MethodInterceptor는 메서드 정보와 타깃 오브젝트가 담긴 MethodInvocation 오브젝트가 전달됨.
   * `MethodInvocation`
     * 일조의 콜백 오브젝트로, `proceed()` 메서드를 실행하면 타깃 오브젝트의 메서드를 내부적으로 실행
     * MethodInvocation 구현 클래스는 일종의 공유 가능한 템플릿처럼 동작!
