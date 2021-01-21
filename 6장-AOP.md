@@ -305,7 +305,7 @@ private void checkUserAndLevel(User updated, String expectedId, Level expectedLe
 // 목 오브젝트를 생성해줌.
 UserDao mockUserDao = mock(UserDao.class);
 // mockUserDao.getAll()이 호출됐을 때 users 리스트를 리턴해주라는 선언
-when(mockUserDao.getAll()).thenReturn.this.users);
+when(mockUserDao.getAll()).thenReturn(this.users);
 // User 타입의 오브젝트를 파라미터로 받으며 update() 메서드가 두 번 호출됐는지 확인하라는 선언
 verify(mockUserDao, times(2)).update(any(User.class));
 ```
