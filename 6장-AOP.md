@@ -1609,7 +1609,7 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 </tx:advice>
 
 // 리스트 6-74 읽기전용 속성 추가
-<tx:advice id=transactionAdvice">
+<tx:advice id="transactionAdvice">
 	<tx:attribute>
 		// get으로 시작하는 메서드에 대해서 읽기 전용 속성 부여
 		// 이 메서드가 트랜잭션의 실제 시작 위치가 아니면 읽기전용 속성은 무시됨.
@@ -1658,7 +1658,7 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 // TransactionAdvice 클래스로 정의했던 어드바이스 빈을 TransactionInterceptor를 이용하도록 변경
 <bean id="transactionAdvice" class="org.springframework.transaction.interceptor.TransactionInterceptor">
 	<property name="transactionManager" ref="transactionManager" />
-	<property name="transactionAttributes>
+	<property name="transactionAttributes">
 		<prop key="get*">PROPAGATION_REQUIRED, readOnly</prop>
 		<prop key="*">PROPAGATION_REQUIRED</prop>
 	</property>
