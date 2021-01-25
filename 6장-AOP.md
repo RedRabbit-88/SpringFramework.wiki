@@ -1715,7 +1715,7 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
   <br>-> 단, AOP가 아닌 방식으로 사용한다면 타깃 클래스에 두는 것을 권장
   * 인터페이스에 @Transactional을 두면 구현 클래스가 바뀌더라도 트랜잭션 속성을 유지 가능
   * 트랜잭션 애노테이션 사용을 위한 설정은 아래 한 줄로 충분
-  <br>`<tx:annotaion-driven/>`
+  <br>`<tx:annotation-driven/>`
 
 
 ### 6.7.2 트랜잭션 애노테이션 적용
