@@ -11,7 +11,7 @@
 ### 6.1.1 메서드 분리
 
 ```java
-// 릿트 6-2 비즈니스 로직과 트랜잭션 경계설정의 분리
+// 리스트 6-2 비즈니스 로직과 트랜잭션 경계설정의 분리
 public void upgradeLevels() {
 	TransactionStatus status = this.transactionManager.getTransaction(new DefaultTransactionDefinition());
 	try {
