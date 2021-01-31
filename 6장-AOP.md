@@ -189,16 +189,16 @@ public void upgradeAllOrNothing() {
     * JavaMailSenderImpl -> JavaMail -> Mail Server
 
 * UserServiceTest가 테스트하고자 하는 단위는 UserService
-  * 하지만 UserService는 UserDao, TransactionManager, MailSender라는 3가지 의존관계를 갖고 있음.
-  * 따라서 의존관계를 갖는 오브젝트들이 테스트가 진행되는 동안에 같이 실행됨!
-  * UserService를 테스트하는 것처럼 보이지만 사실은 연관된 모든 로직과 환경을 같이 테스트하는 셈.
+  * UserService는 UserDao, TransactionManager, MailSender라는 3가지 의존관계를 갖고 있음.
+  <br>-> 의존관계를 갖는 오브젝트들이 테스트가 진행되는 동안에 같이 실행됨!
+  * UserService를 테스트하는 것처럼 보이지만 사실은 연관된 모든 로직과 환경을 같이 테스트함.
 
 
 ### 6.2.2 테스트 대상 오브젝트 고립시키기
 
-* MailSender에서 적용한 것처럼 테스트를 위한 대역을 사용해서 오브젝트를 고립시킬 필요가 있음.
+* MailSender에서 적용한 것처럼 테스트를 위한 "대역"을 사용해서 오브젝트를 고립시켜야 함.
   * 트랜잭션과 기술들은 `UserServiceTx`에서 관리하도록 함.
-  * `UserServiceImpl`에서 `MockUserDao`와 `MockMailSender`를 이용해서 테스트 오브젝트를 고립.
+  * `UserServiceImpl`에서 `MockUserDao`와 `MockMailSender` 등의 목 오브젝트를 이용해서 테스트 오브젝트를 고립.
 
 ```java
 // 리스트 6-12 UserDao 오브젝트
@@ -265,42 +265,42 @@ private void checkUserAndLevel(User updated, String expectedId, Level expectedLe
 }
 ```
 
-* 고립된 테스트를 수행 시 테스트 수행 성능이 향상됨.
+* 고립된 테스트를 수행 시 테스트 수행 성능 향상
   * UserServiceImpl과 테스트를 도와주는 2개의 목 오브젝트 외 불필요한 의존 오브젝트와 서비스를 제거.
   * DB Connection, Transaction 등등을 모두 제거.
 
 
 ### 6.2.3 단위 테스트와 통합 테스트
 
-* 단위 테스트
+* **단위 테스트**
 <br>테스트 대상 클래스를 목 오브젝트 등의 테스트 대역을 이용해 의존 오브젝트나 외부의 리소스를
 <br>사용하지 않도록 고립시켜서 테스트 하는 것
 
-* 통합 테스트
+* **통합 테스트**
 <br>두 개 이상의, 성격이나 계층이 다른 오브젝트가 연동하도록 만들어 테스트하거나,
 <br>또는 외부의 DB나 파일, 서비스 등의 리소스가 참여하는 테스트
 
 * 단위/통합 테스트 가이드라인
   * 항상 단위 테스트를 먼저 고려
-  * 하나의 클래스나 성격과 목적이 같은 긴밀한 클래스 몇 개를 모아서 외부와의 의존관계를 모두 차단하고
+  * 하나의 클래스나 성격과 목적이 같은 클래스 몇 개를 모아서 외부와의 의존관계를 모두 차단하고
   <br>필요에 따라 스텁이나 목 오브젝트 등의 테스트 대역을 이용하도록 테스트를 생성.
   * 외부 리소스를 사용해야만 가능한 테스트는 통합 테스트로 생성.
   * DAO 같이 단위 테스트로 만들기 어려운 코드도 존재.
   <br>DAO는 DB까지 연동하는 테스트로 만드는 편이 효과적 (DB 연결, SQL 테스트 등)
   * DAO 테스트는 DB라는 외부 리소스를 사용하기 때문에 통합 테스트로 분류.
-  * 여러 개의 단위가 의존관계를 가지고 동작할 떄를 위한 통합 테스트는 필요.
+  * 여러 개의 단위가 의존관계를 가지고 동작 시 통합 테스트가 필요
   * 단위 테스트를 만들기가 너무 복잡하다고 판단되는 코드는 처음부터 통합 테스트를 고려.
   * 스프링 테스트 컨텍스트 프레임워크를 이용하는 테스트는 통합 테스트
 
 
 ### 5.2.4 목 프레임워크
 
-* 단위 테스트를 만들기 위해서는 스텁이나 목 오브젝트의 사용이 필수적
+* 단위 테스트를 만들기 위해서는 스텁이나 목 오브젝트의 사용이 필수
 
-* 단위 테스트가 많은 장점이 있고 가장 우선시해야하지만 작성이 번거로움.
+* 단위 테스트는 많은 장점이 있고 가장 우선시해야하지만 작성이 번거로움.
 
 * Mockito 프레임워크
-  * 목 프레임워크를 사용하면 목 클래스를 일일이 준비할 필요가 없다.
+  * 목 프레임워크를 사용하면 목 클래스를 일일이 준비할 필요 없음.
 ```java
 // 목 오브젝트를 생성해줌.
 UserDao mockUserDao = mock(UserDao.class);
@@ -311,11 +311,10 @@ verify(mockUserDao, times(2)).update(any(User.class));
 ```
 
 * Mockito 목 오브젝트 사용방법
-  1. 인터페이스를 이용해 목 오브젝트를 생성 (필수)
+  1. **인터페이스를 이용해 목 오브젝트를 생성 (필수)**
   2. 목 오브젝트가 리턴할 값이 있으면 이를 지정해줌.
-  3. 테스트 대상 오브젝트에 DI해서 목 오브젝트가 테스트 중에 사용되게 만든다. (필수)
-  4. 테스트 대상 오브젝트를 사용한 후에 목 오브젝트의 특정 메서드가 호출됐는지,
-  <br>어떤 값을 가지고 몇 번 호출됐는지를 검증.
+  3. **테스트 대상 오브젝트에 DI해서 목 오브젝트가 테스트 중에 사용되게 만든다. (필수)**
+  4. 테스트 대상 오브젝트를 사용한 후에 목 오브젝트의 특정 메서드가 호출됐는지, 어떤 값을 가지고 몇 번 호출됐는지 검증.
 
 ```java
 // 리스트 6-14 Mockito를 적용한 테스트 코드
@@ -355,14 +354,14 @@ public void mockUpgradeLevels() throws Exception {
 
 ### 6.3.1 프록시와 프록시 패턴, 데코레이터 패턴
 
-* 단순히 확장성을 고려해서 한 가지 기능을 분리한다면? **전략 패턴을 사용하면 됨**
+* 단순히 확장성을 고려해서 한 가지 기능을 분리하려면? **전략 패턴을 사용**
 <br>-> 전략 패턴으로는 트랜잭션 기능의 구현 내용을 분리해냈을 뿐. 적용여부는 소스에 남아있음.
 
-* 트랜잭션 기능을 소스에서 분리시키기 위해 `UserServiceImpl`, `UserServiceTx`로 분류함.
-<br>-> 부가기능 외에 나머지 모든 기능은 원래 핵심기능을 가진 클래스로 위임해줘야 함. (UserServiceImpl)
+* 트랜잭션 기능을 소스에서 분리시키기 위해 `UserServiceImpl`, `UserServiceTx`로 분류.
+<br>-> 부가기능 외에 나머지 모든 기능은 원래 핵심기능을 가진 클래스로 위임. (UserServiceImpl)
 
 * 클라이언트 -> 프록시 -> 타깃
-  * 각각을 연결할 때 클래스 직접 접근이 아닌 핵심기능 인터페이스를 통해 접근
+  * 각각을 연결할 때 클래스 직접 접근이 아닌 **핵심기능 인터페이스를 통해 접근**
   * **프록시(proxy)**
   <br>마치 자신이 클라이언트가 사용하려고 하는 실제 대상인 것처럼 위장해서 클라이언트의 요청을 받아주는 것.
   <br>ex) `UserServiceTx`
@@ -371,10 +370,10 @@ public void mockUpgradeLevels() throws Exception {
   <br>ex) `UserServiceImpl`
 
 * 프록시의 사용 목적에 따른 구분
-  * 클라이언트가 타깃에 접근하는 방법을 제어하기 위해서
-  * 타깃에 부가적인 기능을 부여해주기 위해서
+  * 클라이언트가 타깃에 접근하는 방법을 제어
+  * 타깃에 부가적인 기능을 부여
 
-* 데코레이터 패턴
+* **데코레이터 패턴**
   * **타깃에 부가적인 기능을 런타임 시 다이내믹하게 부여해주기 위해 프록시를 사용하는 패턴**
   * 컴파일 시점에는 어떤 방법과 순서로 프록시와 타깃이 연결되어 사용되는지 정해져 있지 않음.
   * 데코레이터 패턴에서는 프록시가 1개로 제한되지 않음
@@ -386,15 +385,15 @@ public void mockUpgradeLevels() throws Exception {
   <br>어느 데코레이터에서 타깃으로 연결될지 코드 레벨에서는 미리 알 수 없음.
 
 * 프록시 패턴
-  * **프록시를 사용하는 방법 중에서 타깃에 대한 접근방법을 제어하려는 목적을 가진 경우**
+  * **프록시를 사용하는 방법 중에서, 타깃에 대한 "접근방법"을 제어하려는 목적을 가진 경우**
   * 프록시 패턴의 프록시는 타깃의 기능을 확장하거나 추가하지 않음.
   <br>**대신 클라이언트가 타깃에 접근하는 방식을 변경.**
   * 프록시 패턴을 사용하는 경우
     * 타깃 오브젝트를 생성하기가 복잡하거나 당장 필요하지 않은 경우
-    <br>필요한 시점까지 오브젝트는 생성 안 하는 게 좋음.
-    * 하지만 타깃 오브젝트에 대한 레퍼런스가 미리 필요한 경우에는 선적용 필요
-    * 클라이언트에 타깃에 대한 레퍼런스를 넘길 때 실제 오브젝트 대신에 프록시를 넘겨줌.
-  * 원격 오브젝트를 이용하는 경우에도 프록시를 사용하면 편리함.
+    <br>필요한 시점까지 오브젝트는 생성하지 말 것.
+    * 타깃 오브젝트에 대한 레퍼런스가 미리 필요한 경우에는 선 적용 필요
+    * 클라이언트에 타깃에 대한 레퍼런스를 넘길 때, 실제 오브젝트 대신 프록시를 전달
+  * 원격 오브젝트를 이용하는 경우에도 프록시를 사용하면 편리
     * 각종 리모팅 기술을 이용해 다른 서버에 존재하는 오브젝트를 사용해야 하는 경우
     * 원격 오브젝트에 대한 프록시를 만들어두고, 클라이언트는 로컬에 존재하는 오브젝트를 쓰는 것처럼 프록시 사용.
   * 프록시 패턴은 타깃의 기능 자체에는 관여하지 않으면서 접근하는 방법을 제어해주는 프록시를 이용하는 것.
@@ -425,9 +424,9 @@ public void mockUpgradeLevels() throws Exception {
 * 다이내믹 프록시 적용
   * **다이내믹 프록시**
   <br>프록시 팩토리에 의해 런타임 시 다이내믹하게 만들어지는 오브젝트
-  * 타깃의 인터페이스와 같은 타입으로 만들어짐.
-  * 클라이언트는 다이내믹 프록시 오브젝트를 타깃 인터페이스를 통해 사용 가능
-  * 프록시 팩토리에게 인터페이스 정보만 제공하면 해당 인터페이스를 구현한 클래스의 오브젝트를 자동생성.
+  * 타깃의 인터페이스와 같은 타입으로 생성됨.
+  * 클라이언트는 다이내믹 프록시 오브젝트를 "타깃 인터페이스"를 통해 사용 가능
+  * 프록시 팩토리에게 인터페이스 정보만 제공하면, 해당 인터페이스를 구현한 클래스의 오브젝트를 자동생성.
   * 프록시로서 필요한 부가기능 제공 코드는 직접 작성해야 함.
   <br>-> 부가기능은 `InvocationHandler`를 구현한 오브젝트에 담는다.
   * `public Object invoke(Object proxy, Method method, Object[] args)`
@@ -449,7 +448,7 @@ public class UppercaseHandler implements InvocationHandler {
 	
 	public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
 		String ret = (String)method.invoke(target, args); // 타깃으로 위임. 인터페이스의 메서드 호출에 모두 적용됨.
-		return ret.toUppserCase(); // 부가기능 제공
+		return ret.toUpperCase(); // 부가기능 제공
 	}
 }
 
@@ -460,8 +459,6 @@ Hello proxiedHello = (Hello)Proxy.newProxyInstance(
 	new Class[] { Hello.class }, // 구현할 인터페이스. 한 번에 하나 이상의 인터페이스 구현 가능
 	new UppercaseHandler(new HelloTarget()); // 부가기능과 위임 코드를 담은 InvocationHandler
 ```
-
-* `InvocationHandler`는 타깃의 종류에 상관없이도 적용이 가능함.
 
 ```java
 // 리스트 6-25 확장된 UppercaseHandler
@@ -552,16 +549,16 @@ public void upgradeAllOrNothing() throws Exception {
 
 ### 6.3.4 다이내믹 프록시를 위한 팩토리 빈
 
-* DI의 대상이 되는 다이내믹 프록시 오브젝트는 스프링의 빈으로 등록할 방법이 없음!
+* DI의 대상이 되는 "다이내믹 프록시 오브젝트"는 **스프링의 빈으로 등록할 방법이 없음!**
   * 스프링의 빈의 기본적으로 클래스 이름과 프로퍼티로 정의됨.
   * Class의 newInstance() 메서드는 해당 클래스의 파라미터가 없는 생성자를 호출하고
   <br>그 결과 생성되는 오브젝트를 돌려주는 리플렉션 API.
   <br>`Date now = (Date)Class.forName("java.util.Date").newInstance();`
-  * 스프링은 내부적으로 리플렉션 API를 이용해서 빈 정의에 나오는 **클래스 이름을 가지고 빈 오브젝트를 생성**
-  <br>-> 다이내믹 프록시 오브젝트는 이런 식으로 프록시 오브젝트가 생성되지 않는다!
-  <br>-> 다이내믹 프록시는 Proxy 클래스의 newProxyInstance()라는 스태틱 팩토리 메서드를 통해서만 생성 가능!
+  * 스프링은 내부적으로 리플렉션 API를 이용해서, 빈 정의에 나오는 **"클래스 이름"을 가지고 빈 오브젝트를 생성**
+    * 다이내믹 프록시 오브젝트는 이런 식으로 프록시 오브젝트가 생성되지 않음!
+    * 다이내믹 프록시는 Proxy 클래스의 newProxyInstance()라는 스태틱 팩토리 메서드를 통해서만 생성 가능!
 
-* 팩토리 빈
+* **팩토리 빈 (Factory Bean)**
   * 스프링을 대신해서 오브젝트의 생성로직을 담당하도록 만들어진 특별한 빈
   <br>-> 스프링의 `FactoryBean` 인터페이스를 구현하는 방법으로 생성 가능
   
@@ -658,7 +655,7 @@ public class FactoryBeanTest {
 * 다이내믹 프록시를 만들어주는 팩토리 빈
   * Proxy의 newProxyInstance() 메서드를 통해서만 생성이 가능한 다이내믹 프록시 오브젝트는
   <br>일반적인 방법으로는 스프링의 빈으로 등록이 불가
-  * 대신 팩토리 빈을 사용하면 다이내믹 프록시 오브젝트를 스프링의 빈으로 만들어줄 수 있음.
+  * **팩토리 빈을 사용 시 다이내믹 프록시 오브젝트를 스프링의 빈으로 생성 가능**
 
 ```java
 public class TxProxyFactoryBean implements FactoryBean<Object> {
@@ -719,8 +716,8 @@ public class TxProxyFactoryBean implements FactoryBean<Object> {
 ```
 
 * 트랜잭션 프록시 팩토리 빈 테스트
-  * UserServiceTest의 add() 메서드는 @Autowired로 가져온 userService의 빈을 사용하기 때문에
-  <br>TxProxyFactoryBean 팩토리 빈이 생성하는 다이내믹 프록시를 통해 UserService 기능을 사용
+  * UserServiceTest의 add() 메서드는 @Autowired로 가져온 userService의 빈을 사용
+  <br>-> TxProxyFactoryBean 팩토리 빈이 생성하는 다이내믹 프록시를 통해 UserService 기능을 사용해야 함.
   * upgradeAllOrNothing() 메서드의 경우 예외 발생 시 트랜잭션이 롤백됨을 확인하려면
   <br>비즈니스 로직 코드를 수정한 `TestUserService` 오브젝트를 타깃 오브젝트 대신 사용해야 함.
   <br>-> **빈으로 등록된 TxProxyFactoryBean을 직접 가져와서 프록시를 생성**
@@ -769,7 +766,7 @@ public class UserServiceTest {
 
 * 프록시 팩토리 빈의 재사용
   * TxProxyFactoryBean은 코드의 수정 없이도 다양한 클래스에 적용 가능
-  <br>-> 타깃 오브젝트에 맞는 프로퍼티 정보를 설정해서 빈으로 등록하면 됨.
+  <br>-> **타깃 오브젝트에 맞는 프로퍼티 정보를 설정해서 빈으로 등록**
   * 프록시 팩토리 빈을 이용하면 프록시 기법을 아주 빠르고 효과적으로 적용 가능
   
 ```java
@@ -785,7 +782,7 @@ public class UserServiceTest {
 
 // 리스트 6-40 CoreService에 대한 트랜잭션 프록시 팩토리 빈
 <bean id="coreService" class="springbook.service.TxProxyFactoryBean">
-	<property naem="target" ref="coreServiceTarget" /> // 타깃 지정
+	<property name="target" ref="coreServiceTarget" /> // 타깃 지정
 	<property name="transactionManager" ref="transactionManager" />
 	<property name="pattern" value="" />
 	<property name="serviceInterface" ref="complex.module.CoreService" /> // 프록시가 구현할 인터페이스
@@ -794,8 +791,8 @@ public class UserServiceTest {
 
 * 프록시 팩토리 빈 방식의 장점
   * 데코레이터 패턴이 적용된 프록시를 적극적으로 활용하지 못하는 2가지 문제점
-    * 프록시를 적용할 대상이 구현하고 있는 인터페이스를 구현하는 프록시 클래스를 일일이 만들어야 하는 번거로움
-    * 부가적인 기능이 여러 메서드에 반복적으로 나타나게 돼서 코드 중복의 문제가 발생
+    * 프록시를 적용할 대상이 구현하고 있는 인터페이스를 구현하는 프록시 클래스를 일일이 만들어야 함.
+    * 부가적인 기능이 여러 메서드에 반복적으로 나타나게 돼서 코드가 중복됨.
   * 프록시 팩토리 빈 방식은 이 2가지 문제점을 모두 해결!
     * 다이내믹 프록시에 팩토리 빈을 이용한 DI를 적용하면 번거로운 다이내믹 프록시 생성 코드 제거 가능
     * 하나의 핸들러 메서드를 구현하는 것만으로 여러 메서드에 부가기능 부여 가능
@@ -816,21 +813,21 @@ public class UserServiceTest {
 
 * 스프링은 일관된 방법으로 프록시를 만들 수 있게 도와주는 추상 레이어를 제공
   * 생성된 프록시는 스프링의 빈으로 등록돼야 함.
-  * 스프링은 프록시 오브젝트를 생성해주는 기술을 추상화한 팩토리 빈을 제공
+  * 스프링은 **프록시 오브젝트를 생성해주는 기술을 추상화한 팩토리 빈을 제공**
 
 * `ProxyFactoryBean`
-  * 프록시를 생성해서 빈 오브젝트로 등록하게 해주는 팩토리 빈
+  * **프록시를 생성해서 빈 오브젝트로 등록하게 해주는 팩토리 빈**
   * 순수하게 프록시를 생성하는 작업만을 담당
   * 프록시를 통해 제공해줄 부가기능은 별도의 빈에 둘 수 있음
 
 * `MethodInterceptor`
-  * ProxyFactoryBean이 생성하는 프록시에서 사용할 부가기능을 구현하는 인터페이스
-  * InvocationHandler와 다른점
-    * InvocationHandler의 Invoke() 메서드는 타깃 오브젝트에 대한 정보를 제공하지 않음.
+  * **ProxyFactoryBean이 생성하는 프록시에서 사용할 부가기능을 구현하는 인터페이스**
+  * InvocationHandler와 차이점
+    * InvocationHandler의 Invoke() 메서드는 *타깃 오브젝트에 대한 정보를 제공하지 않음.*
     <br>-> 타깃은 InvocationHandler가 구현한 클래스가 직접 알고 있어야 함.
-    * MethodInterceptor의 Invoke() 메서드는 ProxyFactoryBean으로부터 타깃 오브젝트 정보도 제공받음.
+    * MethodInterceptor의 Invoke() 메서드는 *ProxyFactoryBean으로부터 타깃 오브젝트 정보도 제공받음.*
     <br>-> MethodInterceptor는 타깃 오브젝트에 상관없이 독립적으로 생성 가능
-    <br>-> 타깃이 다른 여러 프록시에서 함께 사용할 수 있고 싱글톤 빈으로 등록 가능
+    <br>-> **타깃이 다른 여러 프록시에서 함께 사용할 수 있고 싱글톤 빈으로 등록 가능**
 
 ```java
 // 리스트 6-41 스프링 ProxyFactoryBean을 이용한 다이내믹 프록시 테스트
@@ -883,25 +880,25 @@ public class DynamicProxyTest {
 
 * **어드바이스**: 타깃이 필요 없는 순수한 부가기능
   * **타깃 오브젝트에 종속되지 않으며 타깃 오브젝트에 적용하는 부가기능을 담은 오브젝트**
-  * InvocationHandler를 구현했을 때와 달리 MethodInterceptor를 구현할 때는 타깃 오브젝트가 등장하지 않음.
-  <br>-> MethodInterceptor는 메서드 정보와 타깃 오브젝트가 담긴 MethodInvocation 오브젝트가 전달됨.
+  * InvocationHandler와 달리 MethodInterceptor는 타깃 오브젝트가 지정되지 않음.
+    * MethodInterceptor는 메서드 정보와 타깃 오브젝트가 담긴 MethodInvocation 오브젝트가 전달됨.
+    <br>-> 따라서 별도로 타깃 오브젝트를 지정해줄 필요가 없음!
   * `MethodInvocation`
     * 일종의 콜백 오브젝트로, `proceed()` 메서드를 실행하면 타깃 오브젝트의 메서드를 내부적으로 실행
-    * MethodInvocation 구현 클래스는 일종의 공유 가능한 템플릿처럼 동작!
+    * **MethodInvocation 구현 클래스는 일종의 공유 가능한 템플릿처럼 동작!**
     <br>-> JDK 다이내믹 프록시 코드와의 가장 큰 차이점이자 ProxyFactoryBean의 장점
-  * ProxyFactoryBean은 작은 단위의 템플릿/콜백 구조를 이용해서 적용함.
+  * ProxyFactoryBean은 작은 단위의 템플릿/콜백 구조를 이용해서 적용.
   <br>-> **템플릿 역할을 하는 MethodInvocation을 싱글톤으로 두고 공유 가능**
   * `addAdvice()`
-    * MethodInterceptor 설정 시 수정자 대신 사용하는 메서드
-    * MethodInterceptor가 Advice 인터페이스를 상속하는 서브 인터페이스기 때문에 addAdvice 메서드 사용
-    * MethodInterceptor에 여러 개의 어드바이스를 추가하는 기능
+    * MethodInterceptor 설정 시 수정자 대신 사용하는 메서드. 여러 개의 어드바이스 추가 가능
     <br>-> 부가기능 추가 시 프록시, 프록시 팩토리빈도 추가해줘야 했던 문제 해결
+    * MethodInterceptor가 Advice 인터페이스를 상속하는 서브 인터페이스이기 때문에 addAdvice 메서드를 사용
   * 인터페이스를 제공받지 않아도 ProxyFactoryBean에 있는 인터페이스 자동검출 기능을 사용하여
-  <br>타깃 오브젝트가 구현하고 있는 인터페이스 정보를 알아내고 이를 구현하는 프록시를 생성함.
+  <br>타깃 오브젝트가 구현하고 있는 인터페이스 정보를 알아내고 이를 구현하는 프록시를 생성.
 
 * **포인트컷**: 부가기능 적용 대상 메서드 선정 방법
   * **메서드 선정 알고리즘을 담은 오브젝트**
-  * 여러 프록시가 공유하는 MethodInterceptor에 특정 프록시에만 적용되는 패턴을 넣으면 문제가 됨.
+  * 여러 프록시가 공유하는 MethodInterceptor에 특정 프록시에만 적용되는 패턴을 넣으면 문제 발생
   * MethodInterceptor에는 재사용 가능한 순수한 부가기능 제공 코드만 남기고 프록시에 부가기능 적용 메서드를 넣으면?
     * InvocationHandler가 타깃과 메서드 선정 알고리즘 코드에 의존하게 됨! 확장이 불가능!
     * DI를 통해 빈으로 분리할 수는 있지만 빈으로 구성된 InvocationHandler 오브젝트는 특정 타깃을 위한 프록시에 제한됨.
@@ -911,11 +908,11 @@ public class DynamicProxyTest {
 
 * 어드바이스는 JDK 다이내믹 프록시의 InvocationHandler와 달리 직접 타깃을 호출하지 않음.
 
-* 어드바이스가 부가기능을 부여하는 중에 타깃 메서드의 호출이 필요하면 프록시로부터 전달받은
-<br>MethodInvocation 타입 콜백 오브젝트의 `proceed()` 메서드를 호출하면 됨.
-  * Invocation 콜백은 타깃 오브젝트의 레퍼런스를 갖고 있고 이를 이용해 타깃 메서드를 직접 호출
-    * 어드바이스가 일종의 템플릿
-    * 타깃 호출기능을 갖고 있는 MethodInvoation 오브젝트가 콜백
+* 어드바이스가 부가기능을 부여하는 중에 타깃 메서드의 호출이 필요할 경우
+<br>프록시로부터 전달받은 MethodInvocation 타입 콜백 오브젝트의 `proceed()` 메서드를 호출.
+  * Invocation 콜백이 갖고 있는 타깃 오브젝트의 레퍼런스를 이용해 타깃 메서드를 직접 호출
+    * 어드바이스: 일종의 템플릿
+    * MethodInvocation 오브젝트: 타깃 호출기능을 갖고 있는 콜백
 
 * 어드바이스도 독립적인 싱글톤 빈으로 등록하고 DI를 주입해서 여러 프록시가 사용할 수 있게 생성 가능.
 
@@ -948,7 +945,7 @@ public void pointcutAdvisor() {
 ### 6.4.2 ProxyFactoryBean 적용
 
 * TransactionAdvice
-<br>MethodInterceptor라는 Advice 서브 인터페이스를 구현해서 생성.
+<br>MethodInterceptor라는 Advice의 서브 인터페이스를 구현해서 생성.
 ```java
 // 리스트 6-43 트랜잭션 어드바이스
 package springbook.user.service;
@@ -1034,7 +1031,7 @@ public void upgradeAllOrNothing() {
 ### 6.5 스프링 AOP
 
 * 서비스 오브젝트에서 분리해낸 부가기능은 투명한 부가기능 형태로 제공되어야 함.
-<br>-> 투명하다? 부가기능을 적용한 후에도 기존 설계와 코드에는 영향을 주지 않는 것
+<br>-> 부가기능을 적용한 후에도 기존 설계와 코드에는 영향을 주지 않음.
 
 
 ### 6.5.1 자동 프록시 생성
@@ -1059,7 +1056,7 @@ public void upgradeAllOrNothing() {
     * **스프링은 빈 후처리기가 빈으로 등록되어 있으면 빈 오브젝트가 생성될 때마다 빈 후처리기에 보내서 후처리 작업을 요청**
     * 스프링이 설정을 참고해서 만든 오브젝트가 아닌 다른 오브젝트를 빈으로 등록도 가능.
 
-* 자동 프록시 생성 빈 후처리기
+* **자동 프록시 생성 빈 후처리기**
 <br>-> 스프링이 생성하는 빈 오브젝트의 일부를 프록시로 포장하고, 프록시를 빈으로 대신 등록 가능
   1. DefaultAdvisorAutoProxyCreator 빈 후처리기 등록되어 있으면
   <br>스프링은 **빈 오브젝트를 만들 때마다 후처리기에 빈을 보냄.**
@@ -1151,9 +1148,9 @@ public class NameMatchClassMethodPointcut extends NameMatchMethodPointcut {
 ```
 
 * DefaultAdvisorAutoProxyCreator는 등록된 빈 중에서 Advisor 인터페이스를 구현한 것을 모두 찾음.
-<br>그리고 생성되는 모든 빈에 대해 어드바이저의 포인트컷을 적용해보면서 프록시 적용 대상을 선정
+<br>-> 생성되는 모든 빈에 대해 어드바이저의 포인트컷을 적용해보면서 프록시 적용 대상을 선정
   * `<bean class="org.springframework.aop.framwork.autoproxy.DefaultAdvisorAutoProxyCreator" />`
-    * DefaultAdvisorAutoProxyCreator 등록은 위 한 줄이면 충분
+    * DefaultAdvisorAutoProxyCreator 등록을 위한 XML 설정
     * id가 없이 클래스만 적용
     <br>-> 다른 빈에서 참조되거나 코드에서 빈 이름으로 조회될 필요가 없는 빈이면 id가 없어도 무방
 
@@ -1219,7 +1216,7 @@ public class UserServiceTest {
 public class UserServiceTest {
 	@Autowired UserService userService; // 디폴트로 사용될 타깃 오브젝트 빈
 	// 예외적인 상황에 사용될 타깃 오브젝트 빈
-	// 같은 타입의 빈이 두 개 존재하기 때문에 필드 이름을 기준으로 주입될 빈이 결정됨.
+	// 같은 타입의 빈이 두 개 존재하기 때문에 "필드 이름을 기준"으로 주입될 빈이 결정됨.
 	@Autowired UserService testUserService;
 	...
 	
@@ -1326,32 +1323,33 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 
 ### 6.5.4 AOP란 무엇인가?
 
-* 비즈니스 로직을 담은 UserService에 트랜잭션을 적용해온 과정 정리
-  * 트랜잭션 서비스 추상화
-    * 트랜잭션 경계설정 코드를 비즈니스 로직을 담은 코드에 추가 시 특정 트랜잭션 기술에 종속되는 코드가 되는 문제 존재
+* 비즈니스 로직을 담은 UserService에 트랜잭션을 적용해온 과정
+  * **트랜잭션 서비스 추상화**
+    * 트랜잭션 경계설정 코드를 비즈니스 로직을 담은 코드에 추가 시 **특정 트랜잭션 기술에 종속됨**
     * 트랜잭션 적용이라는 추상적인 작업 내용은 유지한 채로 구체적인 구현 방법을 자유롭게 바꿀 수 있도록 서비스 추상화 기법을 적용
-    * **인터페이스와 DI를 통해 기능을 분리**
-  * 프록시와 데코레이션 패턴
-    * 추상화를 통해 코드에서는 제거했지만 비즈니스 로직 코드에는 트랜잭션을 적용하고 있다는 사실은 드러나는 문제 존재
+    <br>-> **인터페이스와 DI를 통해 기능 분리**
+  * **프록시와 데코레이션 패턴**
+    * 추상화를 통해 코드에서는 제거했지만 비즈니스 로직 코드에는 트랜잭션을 적용하고 있다는 사실이 드러남
     * 비즈니스 로직 클래스와 동일한 인터페이스를 구현한 **프록시와 DI를 통해 데코레이터 패턴을 적용**
-    * 클라이언트 -> 데코레이터(프록시 / 트랜잭션 처리 코드) -> 타깃 클래스
+    <br>`클라이언트 -> 데코레이터(프록시 / 트랜잭션 처리 코드) -> 타깃 클래스`
     * 비즈니스 로직 코드를 트랜잭션과 같이 성격이 다른 코드에서부터 분리
     <br>-> 독립적으로 로직을 검증하는 고립된 단위 테스트 생성 가능
-  * 다이내믹 프록시와 프록시 팩토리 빈
-    * 트랜잭션 기능을 부여하지 않아도 되는 메서드조차 프록시로서 위임 기능이 필요하기 때문에 일일이 다 구현해야되는 문제 존재
+  * **다이내믹 프록시와 프록시 팩토리 빈**
+    * 트랜잭션 기능을 부여하지 않아도 되는 메서드조차 프록시로서 위임 기능이 필요하기 때문에 일일이 다 구현해야 함.
     * 프록시 클래스 없이도 프록시 오브젝트를 런타임 시에 만들어주는 JDK 다이내믹 프록시 기술을 적용
     * 프록시 기술을 추상화한 스프링의 **프록시 팩토리 빈**을 이용해서 다이내믹 프록시 생성 방법에 DI를 도입
     * 스프링 프록시 팩토리 빈 사용 시 **어드바이스와 포인트컷을 프록시에서 분리**하여 여러 프록시에 공유 가능
-  * 자동 프록시 생성 방법과 포인트 컷
-    * 트랜잭션 적용 대상이 되는 빈마다 일일이 프록시 팩토리 빈을 설정해줘야 하는 문제 존재
-    * 스프링 컨테이너의 **빈 생성 후처리 기법**을 활용해 컨테이너 초기화 시점에서 자동으로 프록시를 생성하는 방법 도입
+  * **자동 프록시 생성 방법과 포인트 컷**
+    * 트랜잭션 적용 대상이 되는 빈마다 일일이 프록시 팩토리 빈을 설정해줘야 함.
+    * 스프링 컨테이너의 **빈 생성 후처리 기법**을 활용해 컨테이너 초기화 시점에서 자동으로 프록시를 생성
     * 포인트컷을 분리하여 부가기능을 어디에 적용할지 결정하도록 구성
     * **AspectJ 포인트컷 표현식**을 활용하여 간단한 설정으로 적용 대상을 선택할 수 있게 구성
-  * 부가기능의 모듈화
-    * 관심사가 같은 코드를 분리해 한데 모으는 것은 SW 개발의 가장 기본이 되는 원칙
-    * 트랜잭션 경계설정 기능은 다른 모듈의 코드에 부가적으로 부여되는 기능
-    * 트랜잭션 같은 부가기능은 핵심기능과 같은 방식으로는 모듈화하기가 매우 어려움.
-    * 독립적인 방식으로 존재해서는 적용되기 어려움. 타깃이 존재해야만 의미가 있음.
+
+* 부가기능의 모듈화
+  * 관심사가 같은 코드를 분리해 한데 모으는 것은 SW 개발의 가장 기본이 되는 원칙
+  * 트랜잭션 경계설정 기능은 다른 모듈의 코드에 부가적으로 부여되는 기능
+  * 트랜잭션 같은 부가기능은 핵심기능과 같은 방식으로는 모듈화하기가 매우 어려움.
+  * 독립적인 방식으로 존재해서는 적용되기 어려움. 타깃이 존재해야만 의미가 있음.
 
 * AOP: 애스펙트 지향 프로그래밍 (= 관점 지향 프로그래밍)
   * 애스팩트 (Aspect)
@@ -1368,13 +1366,13 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 ### 6.5.5 AOP 적용기술
 
 * 프록시를 이용한 AOP
-  * AOP의 핵심은 프록시를 이용한다는 것
+  * **AOP의 핵심은 프록시를 이용한다는 것**
   * 프록시로 만들어서 DI로 연결된 빈 사이에 적용. 타깃의 메서드 호출 과정에 참여해서 부가기능을 제공
   * 스프링 AOP는 자바의 기본 JDK와 스프링 컨테이너 외에는 특별한 기술이나 환경을 요구하지 않음
   * 어드바이스가 적용되는 대상은 오브젝트의 메서드
-  * 어드바이스가 구현하는 `MethodInterceptor` 인터페이스
-  <br>프록시로부터 메서드 요청정보를 전달받아 타깃 오브젝트의 메서드를 호출
-  * 독립적으로 개발한 부가기능 모듈을 다양한 타깃 오브젝트의 메서드에 다이내믹하게 적용해주기 위해 프록시를 사용!
+  * **`MethodInterceptor` 인터페이스**
+  <br>어드바이스가 구현하며 프록시로부터 메서드 요청정보를 전달받아 타깃 오브젝트의 메서드를 호출
+  * 독립적으로 개발한 부가기능 모듈을, 다양한 타깃 오브젝트의 메서드에 다이내믹하게 적용해주기 위해 프록시를 사용!
 
 * 바이트코드 생성과 조작을 통한 AOP
   * AspectJ는 프록시를 사용하지 않는 대표적인 AOP 기술
@@ -1387,32 +1385,32 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 
 ### 6.5.6 AOP의 용어
 
-* 타깃
+* **타깃**
   * 부가기능을 부여할 대상
   * 핵심 기능을 담은 클래스 혹은 다른 부가기능을 제공하는 프록시 오브젝트
 
-* 어드바이스
+* **어드바이스**
   * 타깃에게 제공할 부가기능을 담은 모듈
   * 오브젝트 혹은 메서드 레벨에서 정의 가능
 
-* 조인 포인트
+* **조인 포인트**
   * 어드바이스가 적용될 수 있는 위치
   * 스프링의 프록시 AOP에서 조인 포인트는 메서드의 실행 단계뿐
 
-* 포인트 컷
+* **포인트 컷**
   * 어드바이스를 적용할 조인 포인트를 선별하는 작업 또는 그 기능을 정의한 모듈
   * 포인트컷 표현식은 메서드의 실행이라는 의미인 execution으로 시작
 
-* 프록시
+* **프록시**
   * 클라이언트와 타깃 사이에 투명하게 존재하면서 부가기능을 제공하는 오브젝트
   * DI를 통해 타깃 대신 클라이언트에 주입되며, 클라이언트의 메서드 호출을 대신 받아서 타깃에 위임해주며 부가기능 구현
 
-* 어드바이저
+* **어드바이저**
   * 포인트컷과 어드바이스를 하나씩 갖고 있는 오브젝트
   * AOP의 가장 기본이 되는 모듈
   * 스프링 AOP에서만 사용되는 특별한 용어. 일반적인 AOP에서는 사용되지 않음
 
-* 애스펙트
+* **애스펙트**
   * OOP의 클래스와 같이 AOP의 기본 모듈
   * 한 개 또는 그 이상의 포인트컷과 어드바이스의 조합. 보통 싱글톤 형태의 오브젝트로 존재
   * 스프링의 어드바이저는 아주 단순한 애스펙트
@@ -1421,19 +1419,19 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 ### 6.5.7 AOP 네임스페이스
 
 * 스프링 AOP를 적용하기 위해 추가한 어드바이저, 포인트컷 같은 빈들은
-<br>스프링 컨테이너에 의해 자동으로 인식되어 특별한 작업을 위해 사용됨.
-<br>스프링 프록시 방식 AOP를 적용하려면 최소한 4가지 빈을 등록해야 함.
-  * 자동 프록시 생성기
-    * 스프링의 `DefaulAdvisorAutoProxyCreator` 클래스를 빈으로 등록
+<br>스프링 컨테이너에 의해 자동으로 인식되어 특별한 작업을 위해 사용.
+<br>스프링 프록시 방식 AOP 적용을 위한 4가지 빈
+  * **자동 프록시 생성기** (빈 후처리기)
+    * 스프링의 `DefaultAdvisorAutoProxyCreator` 클래스를 빈으로 등록
     * 다른 빈을 DI하지도 않고 자신도 DI되지 않으며 독립적으로 존재 = id도 불필요
-  * 어드바이스
+  * **어드바이스**
     * 부가기능을 구현한 클래스를 빈으로 등록
     * `TransactionAdvice`는 AOP 관련 빈 중에서 유일하게 직접 구현한 클래스를 사용
-  * 포인트컷
+  * **포인트컷**
     * 스프링의 `AspectJExpressionPointcut`을 빈으로 등록
     * expression 프로퍼티에 포인트컷 표현식을 넣어줌
-  * 어드바이저
-    * 스프링의 `DefaulPointcutAdvisor` 클래스를 빈으로 등록
+  * **어드바이저**
+    * 스프링의 `DefaultPointcutAdvisor` 클래스를 빈으로 등록
 
 * AOP 네임스페이스
   * 스프링은 AOP와 관련된 태그를 정의해둔 aop 스키마를 제공
@@ -1442,11 +1440,11 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:aop="http://www.springframework.org/schema/aop" // AOP 네임스페이스
 	xsi:schemaLocation="http://www.springframework.org/schema/beans 
 						http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-						http://www.springframework.org/schema/aop 
-						http://www.springframework.org/schema/aop/spring-aop-3.0.xsd>
+						http://www.springframework.org/schema/aop  // AOP 스키마
+						http://www.springframework.org/schema/aop/spring-aop-3.0.xsd> // AOP 스키마
 	...
 </beans>
 
@@ -1482,14 +1480,14 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
   * 트랜잭션의 경계에서 이미 진행 중인 트랜잭션이 있을 때 또는 없을 때 어떻게 동작할 것인가를 결정하는 방식
 
 * 트랜잭션 전파 속성
-  * PROPAGATION_REQUIRED
+  * **PROPAGATION_REQUIRED**
     * 가장 많이 사용되는 트랜잭션 전파 속성
     * 진행 중인 트랜잭션이 없으면 새로 시작하고, 이미 시작된 트랜잭션이 있으면 이에 참여
     * `DefaultTransactionDefinition`의 트랜잭션 전파 속성
-  * PROPAGATION_REQUIRES_NEW
+  * **PROPAGATION_REQUIRES_NEW**
     * 항상 새로운 트랜잭션을 시작
     * 독립적인 트랜잭션이 보장돼야 하는 코드에 적용 가능
-  * PROPAGATION_NOT_SUPPORTED
+  * **PROPAGATION_NOT_SUPPORTED**
     * 트랜잭션 없이 동작하도록 설정
     * 특별한 메서드만 트랜잭션 속성에서 제외하려 할 때 사용
     * 모든 메서드에 AOP가 적용되게 하고, 특정 메서드의 트랜잭션 전파 속성만 설정해서 트랜잭션 없이 동작하도록 설정
@@ -1522,8 +1520,8 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
     * 트랜잭션 속성을 정의한 프로퍼티
   * TransactionInterceptor에는 2가지 종류의 예외 처리 방식이 존재
     * 런타임 예외가 발생하면 트랜잭션은 롤백
-    * 타깃 메서드가 런타임 예외가 아닌 체크 예외를 던지는 경우 의미 있는 리턴으로 판단하고 트랜잭션 커밋
-  * TransactionAttribute에 `rollback()` 속성을 둬서 기본 원칙과 다른 예외처리가 가능하게해 줌.
+    * 체크 예외를 던지는 경우 의미 있는 리턴으로 판단하고 트랜잭션 커밋
+  * TransactionAttribute에 `rollback()` 속성을 둬서 기본 원칙과 다른 예외처리가 가능하게 해 줌.
   <br>이를 활용하면 특정 체크 예외의 경우는 트랜잭션을 롤백하고 특정 런타임 예외에 대해서는 트랜잭션 커밋 가능
 
 * 메서드 이름 패턴을 이용한 트랜잭션 속성 지정
@@ -1586,9 +1584,9 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 * 포인트컷 표현식과 트랜잭션 속성을 정의할 때 따르면 좋은 몇 가지 전략이 존재
 
 * 트랜잭션 포인트컷 표현식은 **타입 패턴이나 빈 이름을 이용**
-  * 트랜잭션을 적용할 타깃 클래스의 메서드는 모두 트랜잭션 적용 후보가 되는 것이 바람직
+  * 트랜잭션을 적용할 타깃 클래스의 메서드는 모두 트랜잭션 적용 후보가 되는 것이 좋음
   * 비즈니스 로직을 담고 있는 클래스라면 클래스 단위로 적용하는 게 좋음
-  <br>따라서, 트랜잭션용 포인트컷 표현식에는 메서드나 파라미터, 예외에 대한 패턴을 정의하지 않는 게 바람직
+  <br>따라서, 트랜잭션용 포인트컷 표현식에는 메서드나 파라미터, 예외에 대한 패턴을 정의하지 않는 게 좋음
   * 대상 클래스들이 선정됐다면 패키지를 통째로 선택하거나 클래스 이름에서 일정한 패턴을 찾아서 표현식으로 생성
   * **가능하면 클래스보다는 인터페이스 타입을 기준으로 타입 패턴을 적용**
   <br>-> 인터페이스는 클래스에 비해 변경 빈도가 적고 일정한 패턴을 유지하기 쉽기 때문
@@ -1633,7 +1631,7 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 </tx:advice>
 ```
 
-* 프록시 방식 AOP는 같은 타깃 오브젝트 내의 메서드를 호출할 때는 적용되지 않는다
+* 프록시 방식 AOP는 **같은 타깃 오브젝트 내의 메서드를 호출할 때는 적용되지 않음**
   * 프록시 방식의 AOP에서는 프록시를 통한 부가기능의 적용은 **클라이언트로부터 호출이 일어날 때만 가능**
   * 클라이언트에서 delete()를 호출하는데 delete()가 add()를 호출할 경우
   <br>-> delete()에는 프록시가 적용되지만 add()에는 적용되지 않음!
@@ -1704,8 +1702,8 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
 * 대체 정책
   * 스프링은 @Transactional을 적용할 때 4단계의 대체(fallback) 정책을 이용
   * 메서드 속성 확인 시 아래와 같은 우선순위로 확인
-    1. 타깃 메서드
-    2. 타깃 클래스
+    1. 타깃 메서드 (클래스)
+    2. 타깃 클래스 (클래스)
     3. 선언 메서드 (인터페이스)
     4. 선언 타입 (인터페이스)
   * @Transactional은 먼저 타입 레벨에 정의되고 공통 속성을 따르지 않는 메서드에 대해서만
