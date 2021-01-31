@@ -41,7 +41,7 @@ public void upgradeLevelsInternal() {
 * 트랜잭션 코드를 어떻게든 UserService 밖으로 분리하면 UserService 클래스를 직접 사용하는 클라이언트는
 <br>트랜잭션 기능이 분리된 UserService를 사용하게 됨.
 
-* DI의 기본 아이디어는 실제 사용할 오브젝트의 클래스 정체는 감춘 채 인터페이스를 통해 간접으로 접근하는 것.
+* DI의 기본 아이디어: **실제 사용할 오브젝트의 클래스 정체는 감춘 채 인터페이스를 통해 간접으로 접근하는 것.**
 
 * UserServiceTest(Client) -> UserService(Interface) <- UserServiceImpl / UserServiceTx
   * UserService를 인터페이스로 만들고 이걸 구현한 UserServiceImpl/UserServiceTx를 사용
