@@ -1600,7 +1600,7 @@ public void methodSignaturePointcut() throws SecurityException, NoSuchMethodExce
   * 트랜잭션 속성의 종류와 메시지 패턴이 결정되지 않았으면 가장 단순한 디폴트 속성으로부터 시작
 ```java
 // 리스트 6-73 디폴트 트랜잭션 속성 부여
-<tx:advice id=transactionAdvice">
+<tx:advice id="transactionAdvice">
 	<tx:attribute>
 		<tx:method name="*" /> // 모든 타깃 메서드에 기본 트랜잭션 속성 지정
 	</tx:attribute>
