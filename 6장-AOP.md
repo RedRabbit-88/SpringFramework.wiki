@@ -631,7 +631,7 @@ public class MessageFactoryBean implements FactoryBean<Message> {
 </bean>
 
 // 리스트 6-33 팩토리 빈 테스트
-RunWith(SpringJUnit4ClassRunner.class)
+@RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration // 설정파일 이름을 지정하지 않으면 클래스이름 + "-context.xml"이 디폴트로 사용됨.
 public class FactoryBeanTest {
 	@Autowired
