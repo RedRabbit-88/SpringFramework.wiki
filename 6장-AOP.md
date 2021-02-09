@@ -1804,7 +1804,7 @@ public void transactionSync() {
 // 리스트 6-100 @TransactionConfiguration의 사용 예
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration(locations="/test-applicationContext.xml")
-@TransactionaConfiguration(defaultRollback=false) // 기본 롤백 여부 설정
+@TransactionConfiguration(defaultRollback=false) // 기본 롤백 여부 설정
 public class UserServiceTest {
 	...
 }
